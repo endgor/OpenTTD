@@ -749,6 +749,12 @@ enum class WindowClass : uint16_t {
 	 */
 	Help,
 
+	/**
+	 * Guide for new players; %Window numbers:
+	 *   - 0 = #GuideWidgets
+	 */
+	Guide,
+
 	Invalid = 0xFFFF, ///< Invalid window.
 };
 

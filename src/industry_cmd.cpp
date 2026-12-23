@@ -13,6 +13,7 @@
 #include "bridge_map.h"
 #include "clear_map.h"
 #include "industry.h"
+#include "reborn_gfx.h"
 #include "station_base.h"
 #include "station_func.h"
 #include "landscape.h"
@@ -366,6 +367,8 @@ static void DrawTile_Industry(TileInfo *ti)
 
 	/* DrawFoundation() modifies ti->z and ti->tileh */
 	if (ti->tileh != SLOPE_FLAT) DrawFoundation(ti, Foundation::Leveled);
+
+	if (DrawRebornIndustry(ti, gfx)) return;
 
 	/* If the ground sprite is the default flat water sprite, draw also canal/river borders.
 	 * Do not do this if the tile's WaterClass is 'land'. */

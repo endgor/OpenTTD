@@ -39,6 +39,7 @@
 #include "ai/ai_config.hpp"
 #include "settings_func.h"
 #include "genworld.h"
+#include "guide_gui.h"
 #include "progress.h"
 #include "strings_func.h"
 #include "vehicle_func.h"
@@ -880,6 +881,8 @@ static void MakeNewGameDone()
 	CheckEngines();
 	CheckIndustries();
 	MarkWholeScreenDirty();
+
+	OnNewGameStartedForGuide();
 }
 
 static void MakeNewGame(bool from_heightmap, bool reset_settings)

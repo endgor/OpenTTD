@@ -22,6 +22,7 @@
 #include "base_media_func.h"
 #include "base_media_graphics.h"
 #include "base_media_sounds.h"
+#include "reborn_gfx.h"
 
 #include "table/sprites.h"
 
@@ -43,7 +44,7 @@ static constexpr std::span<const std::pair<SpriteID, SpriteID>> _landscape_sprit
  * @param needs_palette_remap Whether the colours in the GRF file need a palette remap.
  * @return The number of loaded sprites.
  */
-static uint LoadGrfFile(const std::string &filename, SpriteID load_index, bool needs_palette_remap)
+uint LoadGrfFile(const std::string &filename, SpriteID load_index, bool needs_palette_remap)
 {
 	SpriteID load_index_org = load_index;
 	SpriteID sprite_id = 0;
@@ -214,9 +215,9 @@ static void LoadSpriteTables()
 
 	LoadNewGRF(SPR_NEWGRFS_BASE, 2);
 
-	uint total_extra_graphics = SPR_NEWGRFS_BASE - SPR_OPENTTD_BASE;
+	uint total_extra_graphics = SPR_REBORN_BASE - SPR_OPENTTD_BASE;
 	Debug(Facility::Sprite, Severity::Info, "Checking sprites from fallback grf");
-	_missing_extra_graphics = GetSpriteCountForFile(default_filename, SPR_OPENTTD_BASE, SPR_NEWGRFS_BASE);
+	_missing_extra_graphics = GetSpriteCountForFile(default_filename, SPR_OPENTTD_BASE, SPR_REBORN_BASE);
 	Debug(Facility::Sprite, Severity::Error, "{} extra sprites, {} from baseset, {} from fallback", total_extra_graphics, total_extra_graphics - _missing_extra_graphics, _missing_extra_graphics);
 
 	/* The original baseset extra graphics intentionally make use of the fallback graphics.
@@ -225,6 +226,8 @@ static void LoadSpriteTables()
 
 	/* Remove the default and baseset extra graphics from the config. */
 	_grfconfig.erase(std::begin(_grfconfig), std::next(std::begin(_grfconfig), 2));
+
+	LoadRebornGfx();
 }
 
 
@@ -274,6 +277,7 @@ static bool SwitchNewGRFBlitter()
 		if (c->status == GRFStatus::Disabled || c->status == GRFStatus::NotFound || c->flags.Test(GRFConfigFlag::InitOnly)) continue;
 		if (c->palette & GRFP_BLT_32BPP) depth_wanted_by_grf = 32;
 	}
+	if (IsRebornGfxAvailable()) depth_wanted_by_base = depth_wanted_by_grf = 32;
 	/* We need a 32bpp blitter for font anti-alias. */
 	if (GetFontAAState()) depth_wanted_by_grf = 32;
 

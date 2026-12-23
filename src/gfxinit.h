@@ -10,6 +10,7 @@
 #ifndef GFXINIT_H
 #define GFXINIT_H
 
+uint LoadGrfFile(const std::string &filename, SpriteID load_index, bool needs_palette_remap);
 void GfxLoadSprites();
 
 #endif /* GFXINIT_H */
