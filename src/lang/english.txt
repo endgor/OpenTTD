@@ -2341,7 +2341,7 @@ STR_GUIDE_TOWN_TITLE                                            :Find your first
 STR_GUIDE_TOWN_TEXT                                             :We will start a bus line in {TOWN}, the largest town of this world. {COMMA} people live there, and they all want to go somewhere.{}{}Click 'Show me' to go there.
 STR_GUIDE_STOPS_TITLE                                           :Build two bus stops
 STR_GUIDE_STOPS_TEXT                                            :Open the road toolbar and choose the bus station button. Pick one of the two stops that sit on a road, and click on a straight piece of road between the houses.{}{}Build a second stop on the other side of town: longer trips pay better.{}{}Stops built: {COMMA} of 2
-STR_GUIDE_DEPOT_TITLE                                           :Build a garage
+STR_GUIDE_DEPOT_TITLE                                           :Build a depot
 STR_GUIDE_DEPOT_TEXT                                            :Buses are bought in a depot. Choose the depot button in the road toolbar, and place the depot on empty land next to a road.{}{}The open side must face the road. If there is a gap, connect it with a piece of road.
 STR_GUIDE_BUS_TITLE                                             :Buy a bus
 STR_GUIDE_BUS_TEXT                                              :Click on your depot, then on 'New Vehicles'. Choose a bus that carries passengers, and buy it.

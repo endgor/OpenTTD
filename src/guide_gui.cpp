@@ -326,11 +326,12 @@ struct GuideWindow : Window {
 		this->OnInvalidateData();
 	}
 
-	Point OnInitialPosition(int16_t sm_width, [[maybe_unused]] int16_t sm_height, [[maybe_unused]] int window_number) override
+	Point OnInitialPosition(int16_t sm_width, int16_t sm_height, [[maybe_unused]] int window_number) override
 	{
+		/* The bottom corner is the place where the fewest other windows open. */
 		int margin = ScaleGUITrad(12);
-		int left = _current_text_dir == TD_RTL ? margin : _screen.width - sm_width - margin;
-		return {left, GetMainViewTop() + margin};
+		int left = _current_text_dir == TD_RTL ? _screen.width - sm_width - margin : margin;
+		return {left, GetMainViewBottom() - sm_height - margin};
 	}
 
 	/**
@@ -501,7 +502,7 @@ struct GuideWindow : Window {
 	{
 		switch (widget) {
 			case WID_GU_STEPS:
-				size.height = GetCharacterHeight(FontSize::Normal) * (uint)std::size(_guide_steps) + WidgetDimensions::scaled.vsep_normal * ((uint)std::size(_guide_steps) - 1) + padding.height;
+				size.height = GetCharacterHeight(FontSize::Normal) * (uint)std::size(_guide_steps) + WidgetDimensions::scaled.vsep_normal * ((uint)std::size(_guide_steps) - 1) + WidgetDimensions::scaled.frametext.Vertical();
 				size.width = std::max<uint>(size.width, ScaleGUITrad(240));
 				break;
 
@@ -509,8 +510,8 @@ struct GuideWindow : Window {
 				uint width = ScaleGUITrad(240);
 				uint height = 0;
 				for (GuideStep s = GuideStep::Look; s <= GuideStep::Finished; ++s) height = std::max<uint>(height, GetStringHeight(this->GetStepText(s), width));
-				size.width = std::max(size.width, width + padding.width);
-				size.height = std::max(size.height, height + padding.height);
+				size.width = std::max(size.width, width + WidgetDimensions::scaled.frametext.Horizontal());
+				size.height = std::max(size.height, height + WidgetDimensions::scaled.frametext.Vertical());
 				break;
 			}
 		}
@@ -520,7 +521,7 @@ struct GuideWindow : Window {
 	{
 		switch (widget) {
 			case WID_GU_STEPS: {
-				Rect ir = r.Shrink(WidgetDimensions::scaled.framerect);
+				Rect ir = r.Shrink(WidgetDimensions::scaled.frametext);
 				int line = GetCharacterHeight(FontSize::Normal) + WidgetDimensions::scaled.vsep_normal;
 				bool rtl = _current_text_dir == TD_RTL;
 				for (GuideStep s = GuideStep::Look; s <= GuideStep::Finished; ++s) {
@@ -539,7 +540,7 @@ struct GuideWindow : Window {
 			}
 
 			case WID_GU_TEXT:
-				DrawStringMultiLine(r.Shrink(WidgetDimensions::scaled.framerect), this->GetStepText(this->step), TextColour::Black);
+				DrawStringMultiLine(r.Shrink(WidgetDimensions::scaled.frametext), this->GetStepText(this->step), TextColour::Black);
 				break;
 		}
 	}
@@ -622,6 +623,7 @@ void StartGuidedGame()
 	s.difficulty.disasters = false;
 	s.difficulty.town_council_tolerance = 0;
 	s.economy.inflation = false;
+	s.construction.command_pause_level = CommandPauseLevel::AllActions;
 	s.vehicle.never_expire_vehicles = true;
 
 	StartNewGameWithoutGUI(GUIDE_SEED);

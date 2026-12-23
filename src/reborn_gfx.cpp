@@ -71,6 +71,24 @@ void LoadRebornGfx()
 	for (const auto &[original, replacement] : _reborn_replacements) DupSprite(SPR_REBORN_BASE + replacement, original);
 	for (uint i = 0; i < std::size(_reborn_drive_through); i++) DupSprite(SPR_REBORN_BASE + _reborn_drive_through[i], SPR_ROADSTOP_BASE + i);
 
+	/* The variants that leave out walls at the back look the same, as those walls are never visible. */
+	for (uint block = 0; block < 4; block++) {
+		SpriteID base = SPR_SLOPES_VIRTUAL_BASE + block * TRKFOUND_BLOCK_SIZE;
+		for (uint i = 0; i < TRKFOUND_BLOCK_SIZE; i++) {
+			bool original = block == 0 && i + 1 < SLOPES_INCLINED_OFFSET;
+			DupSprite(SPR_REBORN_BASE + REBORN_FOUNDATION + i, original ? SPR_FOUNDATION_BASE + 1 + i : base + 1 + i);
+		}
+		for (uint i = 0; i < HALFTILE_BLOCK_SIZE; i++) {
+			DupSprite(SPR_REBORN_BASE + REBORN_FOUNDATION + TRKFOUND_BLOCK_SIZE + i, SPR_HALFTILE_FOUNDATION_BASE + block * HALFTILE_BLOCK_SIZE + i);
+		}
+	}
+
+	/* Stations and track look cleaner without the original fences. */
+	for (SpriteID i = SPR_TRACK_FENCE_FLAT_X; i <= SPR_TRACK_FENCE_SLOPE_NW; i++) DupSprite(SPR_REBORN_BASE + REBORN_EMPTY, i);
+
+	/* The new beaches do not go together with the original rocks in the water. */
+	for (uint i = 0; i < NUM_SLOPES; i++) DupSprite(SPR_REBORN_BASE + REBORN_EMPTY, SPR_OVERLAY_ROCKS_WATER_COAST + i);
+
 	/* Plain land is normally chosen per tile, but windows draw these sprites directly. */
 	for (uint i = 0; i < NUM_SLOPES; i++) {
 		DupSprite(SPR_REBORN_BASE + REBORN_GRASS + i * 16, SPR_FLAT_GRASS_TILE + i);

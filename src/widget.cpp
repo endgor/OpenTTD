@@ -312,7 +312,7 @@ void DrawFrameRect(int left, int top, int right, int bottom, Colours colour, Fra
 	} else {
 		assert(colour < Colours::End);
 
-		/* Flat look: a thin line separates neighbouring frames, and only the fill shows whether something is lowered. */
+		/* Flat look: only soft lines separate frames, and mostly the fill shows whether something is lowered. */
 		const PixelColour line     = GetColourGradient(colour, Shade::Normal);
 		const PixelColour raised   = GetColourGradient(colour, Shade::Light);
 		const PixelColour darkened = GetColourGradient(colour, Shade::Light);
@@ -330,10 +330,10 @@ void DrawFrameRect(int left, int top, int right, int bottom, Colours colour, Fra
 			GfxFillRect(inner.left,      inner.bottom + 1, inner.right,     outer.bottom,  line); // Bottom
 		} else {
 			interior = raised;
-			GfxFillRect(outer.left,      outer.top,        inner.left - 1, inner.bottom,  interior); // Left
-			GfxFillRect(inner.left,      outer.top,        inner.right,    inner.top - 1, interior); // Top
-			GfxFillRect(inner.right + 1, outer.top,        outer.right,    inner.bottom,  line);     // Right
-			GfxFillRect(outer.left,      inner.bottom + 1, outer.right,    outer.bottom,  line);     // Bottom
+			GfxFillRect(outer.left,      outer.top,        inner.left - 1, inner.bottom,  lowered); // Left
+			GfxFillRect(inner.left,      outer.top,        inner.right,    inner.top - 1, lowered); // Top
+			GfxFillRect(inner.right + 1, outer.top,        outer.right,    inner.bottom,  line);    // Right
+			GfxFillRect(outer.left,      inner.bottom + 1, outer.right,    outer.bottom,  line);    // Bottom
 		}
 		if (!flags.Test(FrameFlag::BorderOnly)) {
 			GfxFillRect(inner.left,  inner.top, inner.right, inner.bottom, interior); // Inner

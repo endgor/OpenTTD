@@ -86,7 +86,7 @@ def geometry(slope, ss=2):
     return _geometry[key]
 
 
-def project(texture, slope, tile=(0, 0), ss=2, quantise=4, water=None, light_scale=1.0):
+def project(texture, slope, tile=(0, 0), ss=2, quantise=4, water=None, light_scale=.55):
     """
     Project a texture (RGBA, covering one or more whole tiles) onto a slope.
     tile: which tile of the texture to use. Returns (image, xofs, yofs).
@@ -120,6 +120,49 @@ def project(texture, slope, tile=(0, 0), ss=2, quantise=4, water=None, light_sca
     # Tiles must meet without gaps, so partly covered edge pixels keep the full opacity of the texture.
     img[..., 3] = np.where(cover > 0, np.clip(a / np.maximum(cover, 1), 0, 255), 0)
     return img, -128 - XC + 2 + 2 * XC, top - 1
+
+
+# --- foundations --------------------------------------------------------------------------
+
+
+def wall(bottom, top, diagonal=False):
+    """
+    Retaining walls on the two visible sides of a tile, between the heights (N, W, S, E) of the ground
+    and of what stands on it. diagonal: also a wall between the W and E corners.
+    """
+    ss = 2
+    w, h, y0 = 260, 170, -36
+    ys, xs = np.mgrid[0:h * ss, 0:w * ss]
+    px, py = (xs + .5) / ss - 130, (ys + .5) / ss + y0
+    out = np.zeros(px.shape + (4,), np.float32)
+    _, bw, bs, be = bottom
+    _, tw, tsouth, te = top
+    left, right = px + 128, px
+    faces = [(left / 128, 64 + left / 2, bw, bs, tw, tsouth, 1.0, 1), (right / 128, 128 - right / 2, bs, be, tsouth, te, .72, 1)]
+    if diagonal:
+        faces.append(((px + 128) / 256, np.full(px.shape, 64.), 0, 0, 1, 1, .9, 2))
+    rng = np.random.default_rng(5)
+    tint = rng.uniform(.9, 1.06, (8, 64))
+    for t, foot, b0, b1, t0, t1, light, length in faces:
+        z = (foot - py) / 32
+        zb, zt = b0 + (b1 - b0) * t, t0 + (t1 - t0) * t
+        inside = (t > -.012) & (t < 1.012) & (z > zb - .03) & (z < zt + .03) & (zt - zb > .02)
+        course = np.clip((z * 4).astype(int), 0, 7)
+        along = t * 6 * length + (course % 2) * .5
+        shade = tint[course, np.clip(along.astype(int), 0, 63)] * light
+        joint = (np.abs(z * 4 - np.round(z * 4)) < .07) | (np.abs(along - np.round(along)) < .035)
+        shade = np.where(joint, shade * .82, shade)
+        shade = np.where(z > zt - .14, light * 1.18, shade)
+        shade = shade * np.clip(.78 + .5 * (z - zb), .78, 1)
+        for c, v in enumerate((172, 164, 148)):
+            out[..., c] = np.where(inside, v * shade, out[..., c])
+        out[..., 3] = np.where(inside, 255, out[..., 3])
+    prem = (out[..., :3] * out[..., 3:]).reshape(h, ss, w, ss, 3).sum(axis=(1, 3))
+    a = out[..., 3].reshape(h, ss, w, ss).sum(axis=(1, 3))
+    img = np.zeros((h, w, 4), np.uint8)
+    img[..., :3] = np.clip((prem / np.maximum(a, 1e-6)[..., None] + 2) // 4 * 4, 1, 255)
+    img[..., 3] = np.where(a > 0, 255, 0)
+    return img, -130, y0
 
 
 # --- textures -----------------------------------------------------------------------------

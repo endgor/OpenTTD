@@ -224,6 +224,23 @@ def paint_ground(add):
     for b in range(16):
         add("SHALLOW", b, g.project(g.shallow_overlay(b), 0))
 
+    # Foundations: flat for each slope (W, S, E, N have bits 1, 2, 4, 8), sloped and half tile for each corner.
+    bits = {"N": 8, "W": 1, "S": 2, "E": 4}
+    corners = lambda s: tuple(int(bool(s & bits[c])) for c in "NWSE")
+    walls = [g.wall(corners(s), (1, 1, 1, 1)) for s in range(1, 15)]
+    for c in "WSEN":
+        for high in ("WS" if c in "WS" else "NE", "NW" if c in "NW" else "SE"):
+            walls.append(g.wall(corners(bits[c]), corners(sum(bits[x] for x in high))))
+    for c in "WSEN":
+        half = {"W": "NWS", "S": "WSE", "E": "NSE", "N": "NWE"}[c]
+        if c == "N":
+            walls.append(g.wall((0, 0, 0, 0), (0, 0, 0, 0), diagonal=True))
+        else:
+            walls.append(g.wall(corners(bits[c]), corners(sum(bits[x] for x in half))))
+    for i, sprite in enumerate(walls):
+        add("FOUNDATION", i, sprite)
+    add("EMPTY", 0, (np.zeros((1, 1, 4), np.uint8), 0, 0))
+
     # Everything below replaces a sprite of the original set, given by its number.
     for k in range(9):
         for i, slope in enumerate(g.SLOPES):
@@ -371,7 +388,8 @@ def write_header(path, writer, starts, blocks, replace, houses, height, industry
 """]
     out.append(f"static constexpr uint REBORN_SPRITE_COUNT = {len(writer.sprites)}; ///< Number of sprites in the file.\n")
     names = {"GRASS": "Full grass: 19 slopes, 16 positions each.", "LAND": "Bare, 1/3 and 2/3 grass, rough and rocky land: 19 slopes, 4 positions each.",
-             "SHORE": "Beaches: 19 slopes, 16 positions each.", "WATER": "Flat water: 16 positions.", "SHALLOW": "Shallow water overlay for each combination of corners near land."}
+             "SHORE": "Beaches: 19 slopes, 16 positions each.", "WATER": "Flat water: 16 positions.", "SHALLOW": "Shallow water overlay for each combination of corners near land.",
+             "FOUNDATION": "Foundations: 14 flat ones, 8 sloped ones and 4 half tiles.", "EMPTY": "Nothing at all."}
     for n, doc in names.items():
         out.append(f"static constexpr uint REBORN_{n} = {starts[n]}; ///< {doc}")
     out.append("\n/** Sprites of the original set and the sprites in the file that replace them. */")
