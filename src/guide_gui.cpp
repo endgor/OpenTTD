@@ -585,7 +585,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_guide_widgets = {
 
 /** Window definition for the guide. */
 static WindowDesc _guide_desc(
-	WindowPosition::Manual, {}, 0, 0,
+	WindowPosition::Manual, "guide", 0, 0,
 	WindowClass::Guide, WindowClass::None,
 	{},
 	_nested_guide_widgets
