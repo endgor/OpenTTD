@@ -166,7 +166,7 @@ static const Depot *GetOwnRoadDepot()
 }
 
 /**
- * Get the road vehicle of the player that has come furthest with the steps of the guide.
+ * Get the bus of the player that has come furthest with the steps of the guide.
  * @return The vehicle, or nullptr when there is none.
  */
 static const RoadVehicle *GetOwnBus()
@@ -176,7 +176,7 @@ static const RoadVehicle *GetOwnBus()
 		return std::make_tuple(v->GetDisplayProfitThisYear() + v->GetDisplayProfitLastYear() > 0, v->GetNumOrders() >= 2, !v->vehstatus.Test(VehState::Stopped));
 	};
 	for (const RoadVehicle *v : RoadVehicle::Iterate()) {
-		if (v->owner != _local_company || !v->IsPrimaryVehicle()) continue;
+		if (v->owner != _local_company || !v->IsPrimaryVehicle() || !v->IsBus()) continue;
 		if (best == nullptr || progress(v) > progress(best)) best = v;
 	}
 	return best;
@@ -629,12 +629,21 @@ void StartGuidedGame()
 	StartNewGameWithoutGUI(GUIDE_SEED);
 }
 
-/** Open the guide when the game that has just started was made for it. */
-void OnNewGameStartedForGuide()
+/**
+ * Put back the settings for new games that the player had before starting a guided game.
+ * @return True iff a guided game was being created.
+ */
+bool RestoreSettingsAfterGuide()
 {
-	if (!_settings_before_guide.has_value()) return;
+	if (!_settings_before_guide.has_value()) return false;
 
 	_settings_newgame = *_settings_before_guide;
 	_settings_before_guide.reset();
-	ShowGuideWindow();
+	return true;
+}
+
+/** Open the guide when the game that has just started was made for it. */
+void OnNewGameStartedForGuide()
+{
+	if (RestoreSettingsAfterGuide()) ShowGuideWindow();
 }

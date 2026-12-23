@@ -12,6 +12,7 @@
 
 void ShowGuideWindow();
 void StartGuidedGame();
+bool RestoreSettingsAfterGuide();
 void OnNewGameStartedForGuide();
 
 #endif /* GUIDE_GUI_H */
