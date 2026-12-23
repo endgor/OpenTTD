@@ -377,8 +377,12 @@ static const SpriteID SPR_BRIDGE_DECKS_MGLV = SPR_BRIDGE_DECKS_BASE + 12;
 static const SpriteID SPR_BRIDGE_DECKS_ROAD = SPR_BRIDGE_DECKS_BASE + 18;
 /** @} */
 
+/** The optional Reborn artwork, see reborn_gfx.cpp. */
+static constexpr SpriteID SPR_REBORN_BASE = SPR_BRIDGE_DECKS_BASE + BRIDGE_DECKS_SPRITE_COUNT;
+static constexpr uint16_t MAX_REBORN_SPRITE_COUNT = 4096; ///< Room for sprites, of which the artwork need not use all.
+
 /** From where can we start putting NewGRFs. */
-static const SpriteID SPR_NEWGRFS_BASE = SPR_BRIDGE_DECKS_BASE + BRIDGE_DECKS_SPRITE_COUNT;
+static const SpriteID SPR_NEWGRFS_BASE = SPR_REBORN_BASE + MAX_REBORN_SPRITE_COUNT;
 
 /** Manager face sprites.
  * @{ */

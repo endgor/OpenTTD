@@ -16,6 +16,7 @@
 #include "strings_func.h"
 #include "genworld.h"
 #include "gfxinit.h"
+#include "guide_gui.h"
 #include "window_func.h"
 #include "network/network.h"
 #include "heightmap.h"
@@ -275,6 +276,7 @@ void HandleGeneratingWorldAbortion()
 {
 	/* Clean up - in SE create an empty map, otherwise, go to intro menu */
 	_switch_mode = (_game_mode == GameMode::Editor) ? SwitchMode::Editor : SwitchMode::Menu;
+	RestoreSettingsAfterGuide();
 
 	if (GenWorldInfo::abortp != nullptr) GenWorldInfo::abortp();
 

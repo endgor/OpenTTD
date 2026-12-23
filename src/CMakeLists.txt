@@ -227,6 +227,8 @@ add_files(
     group_gui.h
     group_type.h
     gui.h
+    guide_gui.cpp
+    guide_gui.h
     heightmap.cpp
     heightmap.h
     help_gui.cpp
@@ -386,6 +388,8 @@ add_files(
     random_access_file.cpp
     random_access_file_type.h
     rev.h
+    reborn_gfx.cpp
+    reborn_gfx.h
     road.cpp
     road.h
     road_cmd.cpp

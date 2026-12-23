@@ -44,6 +44,7 @@
 #include "animated_tile_func.h"
 #include "subsidy_func.h"
 #include "core/pool_func.hpp"
+#include "reborn_gfx.h"
 #include "town.h"
 #include "town_kdtree.h"
 #include "townname_func.h"
@@ -275,6 +276,8 @@ static void DrawTile_Town(TileInfo *ti)
 	const DrawBuildingsTileStruct *dcts = &_town_draw_tile_data[house_id << 4 | TileHash2Bit(ti->x, ti->y) << 2 | GetHouseBuildingStage(ti->tile)];
 
 	if (ti->tileh != SLOPE_FLAT) DrawFoundation(ti, Foundation::Leveled);
+
+	if (DrawRebornHouse(ti, house_id)) return;
 
 	DrawGroundSprite(dcts->ground.sprite, dcts->ground.pal);
 

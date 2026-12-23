@@ -174,8 +174,8 @@ uint GetFontCacheFontSize(FontSize fs)
 static std::string GetDefaultTruetypeFont(FontSize fs)
 {
 	switch (fs) {
-		case FontSize::Normal: return "OpenTTD-Sans.ttf";
-		case FontSize::Small: return "OpenTTD-Small.ttf";
+		case FontSize::Normal: return "Inter-Medium.otf";
+		case FontSize::Small: return "Inter-Medium.otf";
 		case FontSize::Large: return "OpenTTD-Serif.ttf";
 		case FontSize::Monospace: return "OpenTTD-Mono.ttf";
 		default: NOT_REACHED();

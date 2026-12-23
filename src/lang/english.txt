@@ -537,6 +537,7 @@ STR_NEWS_MENU_DELETE_ALL_MESSAGES                               :Delete all mess
 
 # About menu
 STR_ABOUT_MENU_LAND_BLOCK_INFO                                  :Land area information
+STR_ABOUT_MENU_GUIDE                                            :First steps guide
 STR_ABOUT_MENU_HELP                                             :Help & manuals
 STR_ABOUT_MENU_ENTER_SCREENSAVER_MODE                           :Toggle screensaver mode
 STR_ABOUT_MENU_TOGGLE_CONSOLE                                   :Toggle console
@@ -2278,6 +2279,7 @@ STR_VIDEO_DRIVER_ERROR_HARDWARE_ACCELERATION_CRASH              :GPU driver cras
 STR_INTRO_CAPTION                                               :{WHITE}OpenTTD
 STR_INTRO_VERSION                                               :OpenTTD {REV}
 
+STR_INTRO_GUIDED_GAME                                           :{BLACK}New here? Start with the guide
 STR_INTRO_NEW_GAME                                              :{BLACK}New Game
 STR_INTRO_LOAD_GAME                                             :{BLACK}Load Game
 STR_INTRO_PLAY_SCENARIO                                         :{BLACK}Play Scenario
@@ -2291,6 +2293,7 @@ STR_INTRO_HELP                                                  :{BLACK}Help & M
 STR_INTRO_ONLINE_CONTENT                                        :{BLACK}Online Content
 STR_INTRO_QUIT                                                  :{BLACK}Exit
 
+STR_INTRO_TOOLTIP_GUIDED_GAME                                   :{BLACK}Play in a small, friendly world, where a guide helps you to build your first bus line
 STR_INTRO_TOOLTIP_NEW_GAME                                      :{BLACK}Start a new game. Ctrl+Click skips map configuration
 STR_INTRO_TOOLTIP_LOAD_GAME                                     :{BLACK}Load a saved game
 STR_INTRO_TOOLTIP_PLAY_HEIGHTMAP                                :{BLACK}Start a new game, using a heightmap as landscape
@@ -2322,6 +2325,34 @@ STR_QUIT_NO                                                     :{BLACK}No
 STR_ABANDON_GAME_CAPTION                                        :{WHITE}Abandon Game
 STR_ABANDON_GAME_QUERY                                          :{YELLOW}Are you sure you want to abandon this game?
 STR_ABANDON_SCENARIO_QUERY                                      :{YELLOW}Are you sure you want to abandon this scenario?
+
+# Guide window
+STR_GUIDE_CAPTION                                               :{WHITE}First steps
+STR_GUIDE_DONE                                                  :{CHECKMARK}
+STR_GUIDE_SHOW                                                  :{BLACK}Show me
+STR_GUIDE_SHOW_TOOLTIP                                          :{BLACK}Go to the right place, open the right window, and point at the button to use
+STR_GUIDE_DO                                                    :{BLACK}Do it for me
+STR_GUIDE_DO_TOOLTIP                                            :{BLACK}Let the game do this step, so you can see what the result looks like
+STR_GUIDE_CANNOT_DO                                             :{WHITE}This did not work here
+STR_GUIDE_CANNOT_DO_HINT                                        :{WHITE}Click 'Show me' and try it yourself, for example at another place in the town
+STR_GUIDE_LOOK_TITLE                                            :Look around
+STR_GUIDE_LOOK_TEXT                                             :Welcome! You run a transport company, and earn money by carrying people and goods.{}{}Hold the right mouse button and drag to move the map. Turn the mouse wheel to zoom in and out.
+STR_GUIDE_TOWN_TITLE                                            :Find your first town
+STR_GUIDE_TOWN_TEXT                                             :We will start a bus line in {TOWN}, the largest town of this world. {COMMA} people live there, and they all want to go somewhere.{}{}Click 'Show me' to go there.
+STR_GUIDE_STOPS_TITLE                                           :Build two bus stops
+STR_GUIDE_STOPS_TEXT                                            :Open the road toolbar and choose the bus station button. Pick one of the two stops that sit on a road, and click on a straight piece of road between the houses.{}{}Build a second stop on the other side of town: longer trips pay better.{}{}Stops built: {COMMA} of 2
+STR_GUIDE_DEPOT_TITLE                                           :Build a depot
+STR_GUIDE_DEPOT_TEXT                                            :Buses are bought in a depot. Choose the depot button in the road toolbar, and place the depot on empty land next to a road.{}{}The open side must face the road. If there is a gap, connect it with a piece of road.
+STR_GUIDE_BUS_TITLE                                             :Buy a bus
+STR_GUIDE_BUS_TEXT                                              :Click on your depot, then on 'New Vehicles'. Choose a bus that carries passengers, and buy it.
+STR_GUIDE_ORDERS_TITLE                                          :Tell the bus where to go
+STR_GUIDE_ORDERS_TEXT                                           :A bus follows a list of orders, and starts again at the end of the list.{}{}In the orders window, click 'Go To' and then on your first bus stop. Do the same for the second stop.
+STR_GUIDE_START_TITLE                                           :Start the bus
+STR_GUIDE_START_TEXT                                            :The bus is still parked. Click on the bus in the depot, and then on the red 'Stopped' bar at the bottom of its window.
+STR_GUIDE_EARN_TITLE                                            :Earn your first money
+STR_GUIDE_EARN_TEXT                                             :Your bus is on its way! It picks up passengers at one stop, and you get paid when they arrive at the other.{}{}This takes a little while. The fast forward button at the top left speeds up time.
+STR_GUIDE_FINISHED_TITLE                                        :What to do next
+STR_GUIDE_FINISHED_TEXT                                         :Well done, you have a working company!{}{}Now try to add more buses to the line, connect a second town, or carry coal by truck from a coal mine to a power station. Trains cost more, but earn the most over long distances.
 
 # Help window
 STR_HELP_WINDOW_CAPTION                                         :{WHITE}Help & Manuals

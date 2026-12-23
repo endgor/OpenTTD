@@ -64,6 +64,7 @@
 #include "core/backup_type.hpp"
 #include "landscape.h"
 #include "viewport_func.h"
+#include "reborn_gfx.h"
 #include "station_base.h"
 #include "station_func.h"
 #include "waypoint_base.h"
@@ -579,6 +580,14 @@ void DrawGroundSpriteAt(SpriteID image, PaletteID pal, int32_t x, int32_t y, int
  */
 void DrawGroundSprite(SpriteID image, PaletteID pal, const SubSprite *sub, int extra_offs_x, int extra_offs_y)
 {
+	if (_reborn_gfx) {
+		RebornGround ground = GetRebornGround(image, pal, _cur_ti);
+		if (ground.below != 0) DrawGroundSpriteAt(ground.below, PAL_NONE, 0, 0, 0, sub, extra_offs_x, extra_offs_y);
+		DrawGroundSpriteAt(ground.image, pal, 0, 0, 0, sub, extra_offs_x, extra_offs_y);
+		if (ground.above != 0) DrawGroundSpriteAt(ground.above, PAL_NONE, 0, 0, 0, sub, extra_offs_x, extra_offs_y);
+		return;
+	}
+
 	DrawGroundSpriteAt(image, pal, 0, 0, 0, sub, extra_offs_x, extra_offs_y);
 }
 
@@ -1785,7 +1794,11 @@ static void ViewportDrawStrings(ZoomLevel zoom, const StringSpriteToDrawVector *
 		int h = WidgetDimensions::scaled.fullbevel.top + GetCharacterHeight(small ? FontSize::Small : FontSize::Normal) + WidgetDimensions::scaled.fullbevel.bottom;
 
 		ExtendedTextColour colour{TextColour::White};
-		if (ss.flags.Test(ViewportStringFlag::ColourRect)) {
+		if (_reborn_gfx && !small && !ss.flags.Any({ViewportStringFlag::TransparentRect, ViewportStringFlag::TextColour})) {
+			/* Dark, see-through label, with the colour of the owner below it. */
+			for (int i = 0; i < 2; i++) GfxFillRect(x, y, x + w - 1, y + h - 1, PALETTE_TO_TRANSPARENT, FillRectMode::Recolour);
+			if (ss.colour != Colours::Invalid) GfxFillRect(x, y + h - WidgetDimensions::scaled.fullbevel.bottom, x + w - 1, y + h - 1, GetColourGradient(ss.colour, Shade::Lighter));
+		} else if (ss.flags.Test(ViewportStringFlag::ColourRect)) {
 			if (ss.colour != Colours::Invalid) DrawFrameRect(x, y, x + w - 1, y + h - 1, ss.colour, {});
 			colour = TextColour::Black;
 		} else if (ss.flags.Test(ViewportStringFlag::TransparentRect)) {

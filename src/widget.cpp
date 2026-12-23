@@ -312,27 +312,28 @@ void DrawFrameRect(int left, int top, int right, int bottom, Colours colour, Fra
 	} else {
 		assert(colour < Colours::End);
 
-		const PixelColour dark         = GetColourGradient(colour, Shade::Dark);
-		const PixelColour medium_dark  = GetColourGradient(colour, Shade::Light);
-		const PixelColour medium_light = GetColourGradient(colour, Shade::Lighter);
-		const PixelColour light        = GetColourGradient(colour, Shade::Lightest);
+		/* Flat look: only soft lines separate frames, and mostly the fill shows whether something is lowered. */
+		const PixelColour line     = GetColourGradient(colour, Shade::Normal);
+		const PixelColour raised   = GetColourGradient(colour, Shade::Light);
+		const PixelColour darkened = GetColourGradient(colour, Shade::Light);
+		const PixelColour lowered  = GetColourGradient(colour, Shade::Lighter);
 		PixelColour interior;
 
 		Rect outer = {left, top, right, bottom};                   // Outside rectangle
 		Rect inner = outer.Shrink(WidgetDimensions::scaled.bevel); // Inside rectangle
 
 		if (flags.Test(FrameFlag::Lowered)) {
-			GfxFillRect(outer.left,      outer.top,        inner.left - 1,  outer.bottom, dark);   // Left
-			GfxFillRect(inner.left,      outer.top,        outer.right,     inner.top - 1, dark);  // Top
-			GfxFillRect(inner.right + 1, inner.top,        outer.right,     inner.bottom,  light); // Right
-			GfxFillRect(inner.left,      inner.bottom + 1, outer.right,     outer.bottom, light);  // Bottom
-			interior = (flags.Test(FrameFlag::Darkened) ? medium_dark : medium_light);
+			interior = flags.Test(FrameFlag::Darkened) ? darkened : lowered;
+			GfxFillRect(outer.left,      outer.top,        inner.left - 1,  outer.bottom, line); // Left
+			GfxFillRect(inner.left,      outer.top,        outer.right,     inner.top - 1, line); // Top
+			GfxFillRect(inner.right + 1, inner.top,        outer.right,     outer.bottom,  line); // Right
+			GfxFillRect(inner.left,      inner.bottom + 1, inner.right,     outer.bottom,  line); // Bottom
 		} else {
-			GfxFillRect(outer.left,      outer.top,        inner.left - 1, inner.bottom,  light); // Left
-			GfxFillRect(inner.left,      outer.top,        inner.right,    inner.top - 1, light); // Top
-			GfxFillRect(inner.right + 1, outer.top,        outer.right,    inner.bottom,  dark);  // Right
-			GfxFillRect(outer.left,      inner.bottom + 1, outer.right,    outer.bottom, dark);   // Bottom
-			interior = medium_dark;
+			interior = raised;
+			GfxFillRect(outer.left,      outer.top,        inner.left - 1, inner.bottom,  lowered); // Left
+			GfxFillRect(inner.left,      outer.top,        inner.right,    inner.top - 1, lowered); // Top
+			GfxFillRect(inner.right + 1, outer.top,        outer.right,    inner.bottom,  line);    // Right
+			GfxFillRect(outer.left,      inner.bottom + 1, outer.right,    outer.bottom,  line);    // Bottom
 		}
 		if (!flags.Test(FrameFlag::BorderOnly)) {
 			GfxFillRect(inner.left,  inner.top, inner.right, inner.bottom, interior); // Inner
